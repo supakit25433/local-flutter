@@ -31,7 +31,6 @@ class _MyAppState extends State<MyApp> {
     }
 
     // 2. Mock Auth Check (Deciding if user should go to Login or Home)
-    bool hasToken = false;
 
     for (int i = 61; i <= 100; i++) {
       await Future.delayed(const Duration(milliseconds: 20));
@@ -43,7 +42,9 @@ class _MyAppState extends State<MyApp> {
 
     if (!mounted) return;
     setState(() {
-      _status = hasToken ? AppStatus.home : AppStatus.login;
+      // In a real app, you would check if hasToken is true/false here.
+      // For now, we always route to the login screen for the demo.
+      _status = AppStatus.login;
     });
   }
 
